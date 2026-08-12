@@ -1,9 +1,7 @@
 <h1 align="center">Hi 👋, I'm Piyush Mahure</h1>
 <h3 align="center">A passionate Software developer from India</h3>
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=piyushmahure07-pm&label=Profile%20views&color=0e75b6&style=flat" alt="piyushmahure07-pm" /> </p>
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=piyushmahure07-pm" alt="piyushmahure07-pm" /></a> </p>
 
 - 📫 How to reach me **piyushmahure07@gmail.com**
 
@@ -18,7 +16,4 @@
 
 <p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=piyushmahure07-pm&show_icons=true&locale=en&layout=compact" alt="piyushmahure07-pm" /></p>
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=piyushmahure07-pm&show_icons=true&locale=en" alt="piyushmahure07-pm" /></p>
-
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=piyushmahure07-pm&" alt="piyushmahure07-pm" /></p>
 
