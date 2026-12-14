@@ -1,0 +1,1008 @@
+Title - Student Database Management You are developing a student result management system. The database should support updating records, adding new entries, searching for specific students, and sorting based on performance. Using an array of structures, implement a student database with attributes: roll no, name, program, course, subject marks, total, and average. Support operations: dis-play, search, and sort. (Students can additionally perform modify, append.)
+
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+#define SUBJECTS 3
+
+struct Student {
+    int rollNo;
+    char name[50];
+    char program[20];
+    char course[20];
+    int marks[SUBJECTS];
+    int total;
+    float average;
+};
+
+struct Student students[MAX];
+int count = 0;
+
+void clearBuffer() {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
+}
+
+void addStudent() {
+    if (count >= MAX) {
+        printf("Database is full!\n");
+        return;
+    }
+
+    printf("\nEnter Roll No: ");
+    scanf("%d", &students[count].rollNo);
+    clearBuffer();
+
+    printf("Enter Name: ");
+    fgets(students[count].name, 50, stdin);
+    students[count].name[strcspn(students[count].name, "\n")] = '\0';
+
+    printf("Enter Program: ");
+    fgets(students[count].program, 20, stdin);
+    students[count].program[strcspn(students[count].program, "\n")] = '\0';
+
+    printf("Enter Course: ");
+    fgets(students[count].course, 20, stdin);
+    students[count].course[strcspn(students[count].course, "\n")] = '\0';
+
+    students[count].total = 0;
+
+    printf("Enter marks for %d subjects:\n", SUBJECTS);
+
+    for (int i = 0; i < SUBJECTS; i++) {
+        printf("Subject %d: ", i + 1);
+        scanf("%d", &students[count].marks[i]);
+
+        students[count].total += students[count].marks[i];
+    }
+
+    students[count].average =
+        students[count].total / (float)SUBJECTS;
+
+    count++;
+    clearBuffer();
+
+    printf("\nStudent added successfully!\n");
+}
+
+void displayStudents() {
+    if (count == 0) {
+        printf("\nNo student records found!\n");
+        return;
+    }
+
+    printf("\n%-6s %-15s %-10s %-10s %-6s %-6s\n",
+           "Roll", "Name", "Program", "Course", "Total", "Avg");
+
+    for (int i = 0; i < count; i++) {
+        printf("%-6d %-15s %-10s %-10s %-6d %-6.2f\n",
+               students[i].rollNo,
+               students[i].name,
+               students[i].program,
+               students[i].course,
+               students[i].total,
+               students[i].average);
+    }
+}
+
+void searchStudent() {
+    int roll;
+
+    printf("Enter roll number to search: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < count; i++) {
+        if (students[i].rollNo == roll) {
+
+            printf("\nStudent Found!\n");
+
+            printf("Name: %s\n", students[i].name);
+            printf("Program: %s\n", students[i].program);
+            printf("Course: %s\n", students[i].course);
+            printf("Total: %d\n", students[i].total);
+            printf("Average: %.2f\n", students[i].average);
+
+            return;
+        }
+    }
+
+    printf("Student not found!\n");
+}
+
+void sortStudents() {
+    struct Student temp;
+
+    for (int i = 0; i < count - 1; i++) {
+        for (int j = i + 1; j < count; j++) {
+
+            if (students[j].total > students[i].total) {
+
+                temp = students[i];
+                students[i] = students[j];
+                students[j] = temp;
+            }
+        }
+    }
+
+    printf("Students sorted by total marks.\n");
+}
+
+int main() {
+    int choice;
+
+    do {
+        printf("\n--- MENU ---\n");
+        printf("1. Add Student\n");
+        printf("2. Display All\n");
+        printf("3. Search Student\n");
+        printf("4. Sort by Total Marks\n");
+        printf("0. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        clearBuffer();
+
+        switch (choice) {
+
+            case 1:
+                addStudent();
+                break;
+
+            case 2:
+                displayStudents();
+                break;
+
+            case 3:
+                searchStudent();
+                break;
+
+            case 4:
+                sortStudents();
+                break;
+
+            case 0:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice.\n");
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
+
+
+
+
+2) Stack or Queue using Array (Static Implementation) Simulate a parcel handling system at a post office where packages are stacked (LIFO) or queued (FIFO). Use an array to implement a stack (push, pop, display) or a queue (add, delete, dis- play). Choose the appropriate model based on the scenario.
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define SIZE 5
+
+// Stack Implementation
+int stack[SIZE], top = -1;
+
+// Queue Implementation
+int queue[SIZE], front = 0, rear = -1;
+
+// Stack Functions
+void push(int parcel)
+{
+    if (top == SIZE - 1)
+        printf("Stack is full! Cannot add more parcels.\n");
+    else
+        stack[++top] = parcel;
+}
+
+void pop()
+{
+    if (top == -1)
+        printf("Stack is empty! No parcel to remove.\n");
+    else
+        printf("Parcel %d removed from stack.\n", stack[top--]);
+}
+
+void displayStack()
+{
+    if (top == -1)
+        printf("Stack is empty.\n");
+    else
+    {
+        printf("Parcels in Stack:\n");
+        for (int i = top; i >= 0; i--)
+            printf("%d ", stack[i]);
+
+        printf("\n");
+    }
+}
+
+// Queue Functions
+void enqueue(int parcel)
+{
+    if (rear == SIZE - 1)
+        printf("Queue is full! Cannot add more parcels.\n");
+    else
+        queue[++rear] = parcel;
+}
+
+void dequeue()
+{
+    if (front > rear)
+        printf("Queue is empty! No parcel to remove.\n");
+    else
+        printf("Parcel %d removed from queue.\n", queue[front++]);
+}
+
+void displayQueue()
+{
+    if (front > rear)
+        printf("Queue is empty.\n");
+    else
+    {
+        printf("Parcels in Queue:\n");
+        for (int i = front; i <= rear; i++)
+            printf("%d ", queue[i]);
+
+        printf("\n");
+    }
+}
+
+// Main Menu
+int main()
+{
+    int choice, model, parcel;
+
+    printf("Parcel Handling System\n");
+    printf("1. Stack (LIFO)\n2. Queue (FIFO)\n");
+    printf("Choose model: ");
+    scanf("%d", &model);
+
+    do
+    {
+        printf("\n--- Menu ---\n");
+        printf("1. Add Parcel\n");
+        printf("2. Remove Parcel\n");
+        printf("3. Display Parcels\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter parcel ID to add: ");
+                scanf("%d", &parcel);
+
+                if (model == 1)
+                    push(parcel);
+                else
+                    enqueue(parcel);
+
+                break;
+
+            case 2:
+                if (model == 1)
+                    pop();
+                else
+                    dequeue();
+
+                break;
+
+            case 3:
+                if (model == 1)
+                    displayStack();
+                else
+                    displayQueue();
+
+                break;
+
+            case 4:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice.\n");
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
+
+
+
+3) Title: Singly Linked List Operations
+
+You are building a text editor where lines of text are stored dynamically. You need to allow insertion and deletion of lines at any position, and display text both normally and in reverse.
+
+Use a singly linked list to implement: display, insert (front/end/middle), delete (front/end/middle), display in reverse, and reverse the list.
+
+
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LINES 100
+#define MAX_LENGTH 100
+
+char text[MAX_LINES][MAX_LENGTH];
+int lineCount = 0;
+
+// Insert at any position (1-based index)
+void insertLine(char line[], int position)
+{
+    if (lineCount >= MAX_LINES)
+    {
+        printf("Text buffer full.\n");
+        return;
+    }
+
+    if (position < 1)
+        position = 1;
+
+    if (position > lineCount + 1)
+        position = lineCount + 1;
+
+    // Shift lines to the right
+    for (int i = lineCount; i >= position; i--)
+    {
+        strcpy(text[i], text[i - 1]);
+    }
+
+    strcpy(text[position - 1], line);
+    lineCount++;
+}
+
+// Delete at position
+void deleteLine(int position)
+{
+    if (lineCount == 0)
+    {
+        printf("No lines to delete.\n");
+        return;
+    }
+
+    if (position < 1 || position > lineCount)
+    {
+        printf("Invalid position.\n");
+        return;
+    }
+
+    // Shift lines to the left
+    for (int i = position - 1; i < lineCount - 1; i++)
+    {
+        strcpy(text[i], text[i + 1]);
+    }
+
+    lineCount--;
+}
+
+// Display text normally
+void displayText()
+{
+    printf("\n--- Text ---\n");
+
+    for (int i = 0; i < lineCount; i++)
+    {
+        printf("%d: %s\n", i + 1, text[i]);
+    }
+}
+
+// Display text in reverse order
+void displayReverse()
+{
+    printf("\n--- Text in Reverse ---\n");
+
+    for (int i = lineCount - 1; i >= 0; i--)
+    {
+        printf("%d: %s\n", i + 1, text[i]);
+    }
+}
+
+// Reverse all lines
+void reverseList()
+{
+    for (int i = 0; i < lineCount / 2; i++)
+    {
+        char temp[MAX_LENGTH];
+
+        strcpy(temp, text[i]);
+        strcpy(text[i], text[lineCount - i - 1]);
+        strcpy(text[lineCount - i - 1], temp);
+    }
+}
+
+int main()
+{
+    int choice, pos;
+    char line[MAX_LENGTH];
+
+    while (1)
+    {
+        printf("\n--- Text Editor Menu ---\n");
+
+        printf("1. Insert Line at Front\n");
+        printf("2. Insert Line at End\n");
+        printf("3. Insert Line at Position\n");
+        printf("4. Delete Line from Front\n");
+        printf("5. Delete Line from End\n");
+        printf("6. Delete Line from Position\n");
+        printf("7. Display Text\n");
+        printf("8. Display Text in Reverse\n");
+        printf("9. Reverse All Lines\n");
+        printf("0. Exit\n");
+
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+        getchar();
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter line: ");
+                fgets(line, MAX_LENGTH, stdin);
+                line[strcspn(line, "\n")] = '\0';
+                insertLine(line, 1);
+                break;
+
+            case 2:
+                printf("Enter line: ");
+                fgets(line, MAX_LENGTH, stdin);
+                line[strcspn(line, "\n")] = '\0';
+                insertLine(line, lineCount + 1);
+                break;
+
+            case 3:
+                printf("Enter position: ");
+                scanf("%d", &pos);
+                getchar();
+
+                printf("Enter line: ");
+                fgets(line, MAX_LENGTH, stdin);
+                line[strcspn(line, "\n")] = '\0';
+
+                insertLine(line, pos);
+                break;
+
+            case 4:
+                deleteLine(1);
+                break;
+
+            case 5:
+                deleteLine(lineCount);
+                break;
+
+            case 6:
+                printf("Enter position: ");
+                scanf("%d", &pos);
+
+                deleteLine(pos);
+                break;
+
+            case 7:
+                displayText();
+                break;
+
+            case 8:
+                displayReverse();
+                break;
+
+            case 9:
+                reverseList();
+                printf("Lines reversed.\n");
+                break;
+
+            case 0:
+                printf("Exiting...\n");
+                return 0;
+
+            default:
+                printf("Invalid choice.\n");
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+4) Title - Binary Search Tree Operations
+
+An online directory system uses a BST to keep names in a sorted manner and support fast
+
+searching.
+
+Create a binary search tree and implement recursive traversals (inorder, preorder, postorder) and search for a specific name in the directory.
+
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+char tree[MAX][50];  // Store names
+int used[MAX];       // 0 = empty, 1 = occupied
+
+// Insert name in BST array
+void insert(int index, char name[]) {
+    if (index >= MAX) {
+        printf("Tree is full!\n");
+        return;
+    }
+
+    if (!used[index]) {  // empty spot
+        strcpy(tree[index], name);
+        used[index] = 1;
+        return;
+    }
+
+    if (strcmp(name, tree[index]) < 0)  // go left
+        insert(2 * index + 1, name);
+
+    else if (strcmp(name, tree[index]) > 0)  // go right
+        insert(2 * index + 2, name);
+
+    else
+        printf("Duplicate name ignored: %s\n", name);
+}
+
+// Recursive inorder traversal
+void inorder(int index) {
+    if (index < MAX && used[index]) {
+        inorder(2 * index + 1);
+        printf("%s\n", tree[index]);
+        inorder(2 * index + 2);
+    }
+}
+
+// Recursive preorder traversal
+void preorder(int index) {
+    if (index < MAX && used[index]) {
+        printf("%s\n", tree[index]);
+        preorder(2 * index + 1);
+        preorder(2 * index + 2);
+    }
+}
+
+// Recursive postorder traversal
+void postorder(int index) {
+    if (index < MAX && used[index]) {
+        postorder(2 * index + 1);
+        postorder(2 * index + 2);
+        printf("%s\n", tree[index]);
+    }
+}
+
+// Search for a name
+int search(int index, char name[]) {
+    if (index >= MAX || !used[index])
+        return 0;
+
+    if (strcmp(name, tree[index]) == 0)
+        return 1;
+
+    if (strcmp(name, tree[index]) < 0)
+        return search(2 * index + 1, name);
+    else
+        return search(2 * index + 2, name);
+}
+
+int main() {
+    int choice;
+    char name[50];
+
+    while (1) {
+        printf("\n--- Online Directory Menu ---\n");
+
+        printf("1. Insert Name\n");
+        printf("2. Display Inorder\n");
+        printf("3. Display Preorder\n");
+        printf("4. Display Postorder\n");
+        printf("5. Search Name\n");
+        printf("6. Exit\n");
+
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        getchar();  // consume newline
+
+        switch (choice) {
+
+            case 1:
+                printf("Enter name: ");
+                fgets(name, sizeof(name), stdin);
+                name[strcspn(name, "\n")] = '\0';
+
+                insert(0, name);
+                break;
+
+            case 2:
+                printf("\nInorder:\n");
+                inorder(0);
+                break;
+
+            case 3:
+                printf("\nPreorder:\n");
+                preorder(0);
+                break;
+
+            case 4:
+                printf("\nPostorder:\n");
+                postorder(0);
+                break;
+
+            case 5:
+                printf("Enter name to search: ");
+                fgets(name, sizeof(name), stdin);
+                name[strcspn(name, "\n")] = '\0';
+
+                if (search(0, name))
+                    printf("%s found!\n", name);
+                else
+                    printf("%s not found!\n", name);
+
+                break;
+
+            case 6:
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+
+
+6) Title-
+
+etri
+
+Write a program in C to display the following patterns like
+
+Right-angle triangle with a number:
+
+Diamond shape with numbers:
+
+Pyramid with an asterisk:
+
+1
+
+12
+
+123
+
+1234
+
+Pyramid using the alphabet:
+
+A
+
+ABA
+
+ABCBA
+
+ABCDCBA
+
+
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j, k, n;
+
+    // 1. Right-angle triangle with numbers
+    printf("Enter the number of rows for patterns: ");
+    scanf("%d", &n);
+
+    printf("\n1. Right-angle triangle with numbers:\n");
+
+    for (i = 1; i <= n; i++)
+    {
+        for (j = 1; j <= i; j++)
+        {
+            printf("%d", j);
+        }
+        printf("\n");
+    }
+
+    // 2. Diamond shape with numbers
+    printf("\n2. Diamond shape with numbers:\n");
+
+    // Upper half
+    for (i = 1; i <= n; i++)
+    {
+        for (j = i; j < n; j++)
+            printf(" ");
+
+        for (j = 1; j <= i; j++)
+            printf("%d", i);
+
+        for (j = i - 1; j >= 1; j--)
+            printf("%d", i);
+
+        printf("\n");
+    }
+
+    // Lower half
+    for (i = n - 1; i >= 1; i--)
+    {
+        for (j = n; j > i; j--)
+            printf(" ");
+
+        for (j = 1; j <= i; j++)
+            printf("%d", i);
+
+        for (j = i - 1; j >= 1; j--)
+            printf("%d", i);
+
+        printf("\n");
+    }
+
+    // 3. Pyramid with asterisks
+    printf("\n3. Pyramid with asterisks:\n");
+
+    for (i = 1; i <= n; i++)
+    {
+        for (j = i; j < n; j++)
+            printf(" ");
+
+        for (j = 1; j <= (2 * i - 1); j++)
+            printf("*");
+
+        printf("\n");
+    }
+
+    // 4. Pyramid with alphabets
+    printf("\n4. Pyramid with alphabets:\n");
+
+    for (i = 1; i <= n; i++)
+    {
+        for (j = i; j < n; j++)
+            printf(" ");
+
+        char ch = 'A';
+
+        // Ascending part
+        for (j = 1; j <= i; j++)
+        {
+            printf("%c", ch++);
+        }
+
+        ch -= 2; // Step back one character
+
+        // Descending part
+        for (j = 1; j < i; j++)
+        {
+            printf("%c", ch--);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+7) Title: Write a program that locates a specific name using both sequential and binary search techniques
+
+
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 20  // maximum names
+#define LEN 30  // max length of each name
+
+int main() {
+    int n, i, j;
+
+    char names[MAX][LEN], key[LEN], temp[LEN];
+
+    printf("Enter number of names: ");
+    scanf("%d", &n);
+
+    printf("Enter %d names:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%s", names[i]);
+    }
+
+    printf("Enter the name to search: ");
+    scanf("%s", key);
+
+    // Sequential Search
+    int found = -1;
+
+    for (i = 0; i < n; i++) {
+        if (strcmp(names[i], key) == 0) {
+            found = i;
+            break;
+        }
+    }
+
+    if (found != -1)
+        printf("Sequential Search: %s found at position %d\n",
+               key, found + 1);
+    else
+        printf("Sequential Search: %s not found\n", key);
+
+    // Sort names (needed for binary search)
+    for (i = 0; i < n - 1; i++) {
+        for (j = i + 1; j < n; j++) {
+            if (strcmp(names[i], names[j]) > 0) {
+                strcpy(temp, names[i]);
+                strcpy(names[i], names[j]);
+                strcpy(names[j], temp);
+            }
+        }
+    }
+
+    // Binary Search
+    int low = 0, high = n - 1, mid;
+
+    found = -1;
+
+    while (low <= high) {
+        mid = (low + high) / 2;
+
+        if (strcmp(names[mid], key) == 0) {
+            found = mid;
+            break;
+        }
+        else if (strcmp(names[mid], key) < 0)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    if (found != -1)
+        printf("Binary Search: %s found at position %d (in sorted list)\n",
+               key, found + 1);
+    else
+        printf("Binary Search: %s not found (in sorted list)\n", key);
+
+    return 0;
+}
+
+
+
+8) Title: An online store wants to sort its product prices to help customers compare them easily. Choose suitable sorting techniques for small to medium datasets.
+
+Implement bubble sort, selection sort, and insertion sort to reorder product prices.
+
+Prerequisites: Declaration and definition of array, Structures and pointers.
+
+
+
+#include <stdio.h>
+
+#define MAX 50
+
+// Bubble Sort
+void bubbleSort(float arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                float temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// Selection Sort
+void selectionSort(float arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        float temp = arr[minIndex];
+        arr[minIndex] = arr[i];
+        arr[i] = temp;
+    }
+}
+
+// Insertion Sort
+void insertionSort(float arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        float key = arr[i];
+        int j = i - 1;
+
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+
+        arr[j + 1] = key;
+    }
+}
+
+// Function to display array
+void display(float arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        printf("%.2f ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int n, choice;
+    float prices[MAX], arr[MAX];
+
+    printf("Enter number of product prices: ");
+    scanf("%d", &n);
+
+    if (n < 1 || n > MAX) {
+        printf("Invalid number of prices!\n");
+        return 0;
+    }
+
+    printf("Enter %d product prices:\n", n);
+
+    for (int i = 0; i < n; i++) {
+        scanf("%f", &prices[i]);
+    }
+
+    do {
+        printf("\nChoose Sorting Technique:\n");
+        printf("1. Bubble Sort\n");
+        printf("2. Selection Sort\n");
+        printf("3. Insertion Sort\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        // Make a copy of original array
+        for (int i = 0; i < n; i++) {
+            arr[i] = prices[i];
+        }
+
+        switch (choice) {
+            case 1:
+                bubbleSort(arr, n);
+                printf("Prices after Bubble Sort:\n");
+                display(arr, n);
+                break;
+
+            case 2:
+                selectionSort(arr, n);
+                printf("Prices after Selection Sort:\n");
+                display(arr, n);
+                break;
+
+            case 3:
+                insertionSort(arr, n);
+                printf("Prices after Insertion Sort:\n");
+                display(arr, n);
+                break;
+
+            case 4:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
